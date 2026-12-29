@@ -1,0 +1,32 @@
+# Python & Virtualenv
+.venv/
+mac_autoreply/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Personal config, secrets, personas & runtime state (NEVER commit!)
+.secrets/
+mac_autoreply/.secrets/
+mac_autoreply/config.json
+mac_autoreply/personas/*.txt
+!mac_autoreply/personas/default.txt
+!mac_autoreply/personas/example_friend.txt
+
+mac_autoreply/state.json
+mac_autoreply/state.json.corrupt.*
+mac_autoreply/metrics.json
+mac_autoreply/bot.lock
+mac_autoreply/.paused
+logs/
+mac_autoreply/logs/
+*.log
+*.log.*
+
+# macOS & Editor artifacts
+.DS_Store
+.AppleDouble
+.LSOverride
+.vscode/
+.idea/

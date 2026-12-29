@@ -1,0 +1,44 @@
+{
+  "watch_groups": false,
+  "whitelist": [
+    "示例好友A",
+    "示例好友B"
+  ],
+  "aliases": {
+    "示例好友B": [
+      "备注名 示例好友B"
+    ]
+  },
+  "api_base_url": "https://api.deepseek.com/chat/completions",
+  "model": "deepseek-flash",
+  "temperature": 0.7,
+  "poll_seconds": 6,
+  "hidden_heartbeat_seconds": 30,
+  "active_chat_poll_seconds": 8,
+  "debounce_seconds": 4,
+  "use_unread_scan": true,
+  "hidden_watch_mode": true,
+  "auto_reopen_window": false,
+  "enable_pixel_gate": true,
+  "worker_idle_seconds": 30,
+  "ignored_sender_ttl_hours": 168,
+  "reply_prefix": "（本消息为AI自动回复）",
+  "sidebar_scan_limit": 20,
+  "history_limit": 12,
+  "transcribe_voice": true,
+  "skip_non_text": true,
+  "check_composer_draft": true,
+  "max_reply_chars": 200,
+  "max_replies_per_minute": 6,
+  "min_seconds_between_same_chat": 8,
+  "max_consecutive_ai_turns": 5,
+  "quiet_hours": "",
+  "human_handoff_keywords": [
+    "找真人",
+    "转人工",
+    "本人回复"
+  ],
+  "log_message_content": false,
+  "ignore_env_proxy": false,
+  "safety_instructions": "你在替用户回复微信私聊。用简短、自然、克制、口语化的中文回复，像平时微信聊天一样，不要长篇大论，也不要显得像客服或机器人。绝对不要替用户承诺付款、转账、借钱、具体时间、见面或任何实质性决定；遇到这类问题就自然含糊带过或说等会儿再确认。只输出最终要发出去的回复正文，不要加引号，不要加“回复：”“我：”等任何前缀，也不要解释你在做什么。"
+}

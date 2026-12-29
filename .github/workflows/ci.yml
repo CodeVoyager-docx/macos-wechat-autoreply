@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Test (${{ matrix.os }} / Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+        python-version: ["3.11", "3.13"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Compile Python modules
+        working-directory: mac_autoreply
+        run: |
+          python -m py_compile macos_sys.py wx_worker.py deepseek_client.py bot_core.py mac_wxbot.py tests/test_bot.py
+
+      - name: Validate shell scripts syntax
+        run: |
+          bash -n install.sh
+          for f in mac_autoreply/*.command; do
+            bash -n "$f"
+          done
+
+      - name: Validate example config against schema
+        working-directory: mac_autoreply
+        run: |
+          python -c "import json, bot_core; cfg, w = bot_core.validate_config(json.load(open('config.example.json', encoding='utf-8'))); assert not w, w; print('Config schema OK:', len(cfg), 'keys')"
+
+      - name: Run offline unit & regression test suite
+        working-directory: mac_autoreply
+        run: |
+          python -m unittest discover -s tests -v

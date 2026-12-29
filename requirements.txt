@@ -1,0 +1,2 @@
+# macOS WeChat 4.2+ automation backend (Apple Vision OCR + background routed input)
+wechat-mcp-server @ git+https://github.com/BiboyQG/WeChat-MCP.git

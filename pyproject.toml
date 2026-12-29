@@ -1,0 +1,19 @@
+[project]
+name = "macos-wechat-autoreply"
+version = "1.0.0"
+description = "Ultra-low-power, zero-intrusion macOS WeChat 4.2+ whitelist AI auto-reply daemon powered by native usernoted stream, ctypes, on-demand Vision OCR worker, and DeepSeek."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+  { name = "CodeVoyager-docx" }
+]
+keywords = ["macos", "wechat", "autoreply", "ai", "deepseek", "apple-vision", "automation", "low-power"]
+dependencies = [
+  "wechat-mcp-server @ git+https://github.com/BiboyQG/WeChat-MCP.git",
+]
+
+[project.urls]
+Homepage = "https://github.com/CodeVoyager-docx/macos-wechat-autoreply"
+Repository = "https://github.com/CodeVoyager-docx/macos-wechat-autoreply"
+Issues = "https://github.com/CodeVoyager-docx/macos-wechat-autoreply/issues"
